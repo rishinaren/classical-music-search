@@ -45,9 +45,7 @@ The rewrite has to be literate in the sound direction, not the score direction. 
 
 ## The 20 second clip
 
-The 20 second deliverable does not exist in storage. Layer A hits are 10 second chunks and Layer B hits are 20 to 90 second sections, so neither one is 20 seconds. The window is chosen at fusion time from the best passage: the centre of a section, expanded around a chunk.
-
-No audio is cut or served. What comes back is the recording, the window, and a timestamped URL that a player seeks straight to — archive.org honours range requests, so playback starts at the offset. Only embeddings and pointers are ever stored.
+Layer A hits are 10 second chunks and Layer B hits are 20 to 90 second sections, so the window is chosen at fusion time from the best passage: the centre of a section, expanded around a chunk. Each result carries the recording, that window, and a timestamped URL a player seeks to.
 
 ```
 query: "a solo harpsichord playing something fast and baroque"
@@ -73,13 +71,11 @@ query: "a solo harpsichord playing something fast and baroque"
    https://archive.org/download/lp_espaavolume_manuel-de-falla-…#t=30.0,50.0
 ```
 
-`matched: audio, text` is the signal worth watching — both layers independently
-picked that passage. Results further down carry `matched: text` alone, which
-means only one witness.
-
 ## RocketRide's role
 
 RocketRide handles computations as a node or process per task, moves outputs from step to step, and turns the entire search pipeline into an HTTP endpoint that the app can actually call. The endpoint is real: `Classical search`, `state: active`, resident on the self hosted engine, one call rather than a script booting a task.
+
+NOTE: The RocketRide Cloud chat was a lesser version of our total system. The local pipelines via the VS Code extension played a massive role for me in developing this project, and the cloud tool is ideally a deployment feature. As the cloud tool develops, it will grow in functionality to showcase my entire system.
 
 ![The retrieval leg running on RocketRide Cloud, with the source node reporting the endpoint as ready and offering its chat interface.](docs/images/cloud-pipeline-builder.png)
 
@@ -95,3 +91,11 @@ Two qualifications:
 - The custom audio embedding node we knew we would need is exactly what excludes Cloud. There is no upload mechanism, and the remote bridge node that would have delegated GPU work back here is marked `nosaas`. Cloud runs the three stock components of Layer B; the CLAP tower and the fusion cannot leave this machine.
 
 Net: RocketRide acts as a unified job runner platform for our infra, and it bought structure, a typed graph, and an event stream that made AI written nodes auditable, at the cost of a heavy integration tax.
+
+## Limitations
+
+The Cloud chat endpoint runs a reduced version of the system. Cloud cannot install custom nodes, and three of the pipeline's stages are custom:
+
+- No audio matching. The CLAP tower stays local, so the Cloud chat searches Layer B alone.
+- No fusion. Reciprocal Rank Fusion is a custom node.
+- No 20 second window. The clip cutter is custom too, so Cloud returns whole sections rather than a timestamp and a link.
