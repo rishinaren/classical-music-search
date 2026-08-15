@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cloud: the remote archive -->
+  <path d="M14 21 a7 7 0 0 1 13.6 -2.2 a5.5 5.5 0 0 1 5.2 7.2" />
+  <path d="M14 21 a5.5 5.5 0 0 0 0.6 11 h17" />
+  <!-- Downward stream into the pipeline -->
+  <path d="M24 25 v13" />
+  <path d="M20 34 l4 4 4 -4" />
+  <!-- Waveform below: audio arriving on the lane -->
+  <path d="M8 42 v-3" />
+  <path d="M13 42 v-6" />
+  <path d="M35 42 v-6" />
+  <path d="M40 42 v-3" />
+</svg>

@@ -1,0 +1,326 @@
+{
+  "viewport": {
+    "x": 40,
+    "y": 120,
+    "zoom": 0.7
+  },
+  "name": "Classical search (hybrid: local + Cloud)",
+  "description": "Same two-layer hybrid search, with Layer B delegated to RocketRide Cloud. Layer A stays local because CLAP is a 2 GB checkpoint pinned to this machine's GPU and Cloud cannot host custom nodes; Layer B is all stock components, so it runs there. Both layers read Pinecone indexes the local ingest already populated -- nothing is re-embedded.",
+  "components": [
+    {
+      "id": "chat_1",
+      "provider": "chat",
+      "name": "Listener request",
+      "description": "Accepts the natural-language request, e.g. 'something sad for a rainy afternoon'",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "chat"
+      },
+      "ui": {
+        "position": {
+          "x": 0,
+          "y": 200
+        },
+        "measured": {
+          "width": 176,
+          "height": 61
+        },
+        "data": {
+          "provider": "chat",
+          "class": [
+            "source"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      }
+    },
+    {
+      "id": "query_rewrite_1",
+      "provider": "query_rewrite",
+      "name": "Rewrite query",
+      "description": "Turns vague affect into concrete acoustic description CLAP can match",
+      "config": {
+        "profile": "default",
+        "vocab_path": "${ROCKETRIDE_VOCAB_PATH}",
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 240,
+          "y": 200
+        },
+        "measured": {
+          "width": 176,
+          "height": 84
+        },
+        "data": {
+          "provider": "query_rewrite",
+          "class": [
+            "text"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "chat_1"
+        }
+      ]
+    },
+    {
+      "id": "llm_openai_1",
+      "provider": "llm_openai",
+      "name": "Rewrite LLM",
+      "description": "Controlled by query_rewrite_1. One call per search, so quality matters more than cost here.",
+      "config": {
+        "profile": "${ROCKETRIDE_REWRITE_MODEL}",
+        "openai-5-2": {
+          "apikey": "${ROCKETRIDE_OPENAI_KEY}"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 240,
+          "y": 400
+        },
+        "measured": {
+          "width": 176,
+          "height": 84
+        },
+        "data": {
+          "provider": "llm_openai",
+          "class": [
+            "llm"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "control": [
+        {
+          "classType": "llm",
+          "from": "query_rewrite_1"
+        }
+      ]
+    },
+    {
+      "id": "clap_embed_1",
+      "provider": "clap_embed",
+      "name": "CLAP text tower",
+      "description": "Embeds the rewritten query into the SAME space as the stored audio vectors",
+      "config": {
+        "profile": "music_speech",
+        "device": "${ROCKETRIDE_CLAP_DEVICE}",
+        "cache_dir": "${ROCKETRIDE_CLAP_CACHE}",
+        "vocab_path": "${ROCKETRIDE_VOCAB_PATH}",
+        "calibration_path": "${ROCKETRIDE_CALIBRATION_PATH}",
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 490,
+          "y": 200
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "clap_embed",
+          "class": [
+            "embedding"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "query_rewrite_1"
+        }
+      ]
+    },
+    {
+      "id": "pinecone_audio_1",
+      "provider": "pinecone",
+      "name": "Search index A",
+      "description": "Layer A: audio similarity. Emits its hits on documents and passes the question along.",
+      "config": {
+        "profile": "serverless-dense",
+        "serverless-dense": {
+          "apikey": "${ROCKETRIDE_PINECONE_KEY}",
+          "collection": "${ROCKETRIDE_PINECONE_INDEX_AUDIO}",
+          "serverName": "pinecone_audio"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 740,
+          "y": 200
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "pinecone",
+          "class": [
+            "store"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "clap_embed_1"
+        }
+      ]
+    },
+    {
+      "id": "cloud_layer_b_1",
+      "provider": "cloud_layer_b",
+      "name": "Layer B on Cloud",
+      "description": "Delegates description retrieval to RocketRide Cloud. Replaces the local embedding_openai + pinecone pair with the same two components running there, against the same index.",
+      "config": {
+        "profile": "default",
+        "default": {
+          "cloud_uri": "${ROCKETRIDE_CLOUD_URI}",
+          "apikey": "${ROCKETRIDE_APIKEY}",
+          "pipeline_path": "${ROCKETRIDE_CLOUD_PIPELINE}",
+          "top_k": 25,
+          "trace": "summary",
+          "required": false,
+          "openai_key": "${ROCKETRIDE_OPENAI_KEY}",
+          "pinecone_key": "${ROCKETRIDE_PINECONE_KEY}",
+          "index_text": "${ROCKETRIDE_PINECONE_INDEX_TEXT}"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 990,
+          "y": 200
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "cloud_layer_b",
+          "class": [
+            "store"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "pinecone_audio_1"
+        }
+      ]
+    },
+    {
+      "id": "fuse_rrf_1",
+      "provider": "fuse_rrf",
+      "name": "Fuse + cut clip",
+      "description": "Collects documents from the local audio store and from the Cloud layer; the question forwarded by the Cloud node triggers fusion and clip cutting",
+      "config": {
+        "profile": "default",
+        "rrf_k": 60,
+        "limit": 10,
+        "clip_seconds": 20,
+        "merge_gap_seconds": 2,
+        "audio_model_hint": "clap",
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 1240,
+          "y": 200
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "fuse_rrf",
+          "class": [
+            "rerank"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "pinecone_audio_1"
+        },
+        {
+          "lane": "documents",
+          "from": "cloud_layer_b_1"
+        },
+        {
+          "lane": "questions",
+          "from": "cloud_layer_b_1"
+        }
+      ]
+    },
+    {
+      "id": "response_documents_1",
+      "provider": "response_documents",
+      "name": "Results",
+      "description": "Returns the ranked clips with their play URLs and timestamps",
+      "config": {
+        "laneName": "documents"
+      },
+      "ui": {
+        "position": {
+          "x": 1490,
+          "y": 200
+        },
+        "measured": {
+          "width": 176,
+          "height": 61
+        },
+        "data": {
+          "provider": "response_documents",
+          "class": [
+            "target"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "fuse_rrf_1"
+        }
+      ]
+    }
+  ],
+  "source": "chat_1",
+  "version": 1,
+  "project_id": "b7c4f1e2-9d3a-4c58-8f61-2a5e7c0d4b93"
+}

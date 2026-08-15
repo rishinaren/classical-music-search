@@ -1,0 +1,201 @@
+{
+  "$comment": [
+    "Candidate keyword vocabulary for zero-shot CLAP scoring.",
+    "",
+    "Every 10s chunk is scored against every term here. The scores serve two",
+    "purposes, and it matters that they are different purposes:",
+    "",
+    "  1. They become filterable Pinecone metadata (facet -> label).",
+    "  2. They are the ONLY thing the description LLM sees. It never hears the",
+    "     audio. So the ceiling on Layer B description quality is set here.",
+    "",
+    "Design rule: every term must be something CLAP can plausibly HEAR. CLAP is",
+    "an audio-caption model, not a music theorist. 'solo cello', 'sparse texture'",
+    "and 'mournful' are audible. 'fugal exposition', 'Neapolitan sixth' and",
+    "'sonata form development' are not — they are score-level facts with no",
+    "consistent timbral signature, and including them would inject confident",
+    "noise into the metadata.",
+    "",
+    "'prompt' is what is fed to CLAP's text tower. CLAP was trained on natural",
+    "language audio captions, so a bare label scores worse than a caption-shaped",
+    "sentence. 'label' is what gets stored as metadata.",
+    "",
+    "'select' controls how the scorer reduces the facet:",
+    "  'multi'  - threshold, keep every term above cutoff (a chunk really can be",
+    "             both 'string orchestra' and 'solo violin' — a concerto)",
+    "  'single' - argmax, keep only the top term (a chunk has one tempo)"
+  ],
+
+  "$scoring_comment": [
+    "temperature: softmax scale applied per facet. Chosen by sweep in",
+    "scripts/calibrate_facets.py. CLIP's conventional scale of 100 saturates",
+    "these narrow-band similarities to a single 100%-confidence label, which",
+    "makes multi_threshold and max_labels_per_facet dead settings. At T=20 the",
+    "top call stays decisive (mean top-1 p ~0.36) while a genuine second label",
+    "can still clear the threshold (mean 2.0 terms above 0.15).",
+    "",
+    "Scores are computed on similarities AFTER subtracting the per-term",
+    "hubness baseline in calibration.json. Measured on known-content clips,",
+    "that correction moved top-1 instrumentation accuracy from 2/4 to 4/4."
+  ],
+  "scoring": {
+    "temperature": 20.0,
+    "multi_threshold": 0.15,
+    "single_min_confidence": 0.08,
+    "max_labels_per_facet": 3
+  },
+
+  "facets": {
+    "instrumentation": {
+      "select": "multi",
+      "description": "What is making the sound. The most reliable facet — timbre is exactly what CLAP encodes best.",
+      "terms": [
+        { "label": "solo piano", "prompt": "a solo piano performance, one piano playing alone" },
+        { "label": "solo harpsichord", "prompt": "a solo harpsichord, plucked keyboard strings" },
+        { "label": "fortepiano", "prompt": "a fortepiano, an early piano with a light wooden tone" },
+        { "label": "pipe organ", "prompt": "a large pipe organ playing in a church" },
+        { "label": "solo violin", "prompt": "a solo violin playing alone, unaccompanied" },
+        { "label": "solo cello", "prompt": "a solo cello playing alone, deep bowed strings" },
+        { "label": "solo viola", "prompt": "a solo viola, darker than a violin" },
+        { "label": "double bass", "prompt": "a double bass playing low bowed notes" },
+        { "label": "violin and piano", "prompt": "a violin accompanied by a piano" },
+        { "label": "cello and piano", "prompt": "a cello accompanied by a piano" },
+        { "label": "string quartet", "prompt": "a string quartet, two violins a viola and a cello" },
+        { "label": "piano trio", "prompt": "a piano trio with violin cello and piano" },
+        { "label": "string orchestra", "prompt": "a string orchestra, many bowed string instruments together" },
+        { "label": "full symphony orchestra", "prompt": "a full symphony orchestra playing together" },
+        { "label": "chamber orchestra", "prompt": "a small chamber orchestra" },
+        { "label": "solo flute", "prompt": "a solo flute playing a clear high melody" },
+        { "label": "solo oboe", "prompt": "a solo oboe with a reedy nasal tone" },
+        { "label": "solo clarinet", "prompt": "a solo clarinet with a warm woody tone" },
+        { "label": "solo bassoon", "prompt": "a solo bassoon playing low reedy notes" },
+        { "label": "woodwind ensemble", "prompt": "a woodwind ensemble of flutes oboes clarinets and bassoons" },
+        { "label": "french horn", "prompt": "french horns playing a warm rounded brass tone" },
+        { "label": "solo trumpet", "prompt": "a solo trumpet playing a bright brass melody" },
+        { "label": "brass ensemble", "prompt": "a brass ensemble of trumpets horns and trombones" },
+        { "label": "trombone", "prompt": "trombones playing low sliding brass notes" },
+        { "label": "timpani", "prompt": "timpani kettledrums rumbling and striking" },
+        { "label": "percussion", "prompt": "orchestral percussion, cymbals drums and bells" },
+        { "label": "harp", "prompt": "a harp with rippling plucked strings" },
+        { "label": "classical guitar", "prompt": "a classical guitar with nylon plucked strings" },
+        { "label": "lute", "prompt": "a lute, a soft plucked early string instrument" },
+        { "label": "mixed choir", "prompt": "a mixed choir of many singers, sopranos altos tenors and basses" },
+        { "label": "male voices", "prompt": "a choir of male voices singing low" },
+        { "label": "boys choir", "prompt": "a choir of high boys voices singing" },
+        { "label": "solo soprano", "prompt": "a solo soprano singing high" },
+        { "label": "solo tenor", "prompt": "a solo tenor voice singing" },
+        { "label": "solo bass voice", "prompt": "a solo bass voice singing low" },
+        { "label": "voice with orchestra", "prompt": "a solo singer accompanied by a full orchestra" },
+        { "label": "organ and choir", "prompt": "a choir singing with pipe organ accompaniment" }
+      ]
+    },
+
+    "texture": {
+      "select": "multi",
+      "description": "How the parts relate to each other. Audible as density and independence of lines.",
+      "terms": [
+        { "label": "unaccompanied solo", "prompt": "a single instrument playing completely alone with no accompaniment" },
+        { "label": "melody with accompaniment", "prompt": "a clear single melody over a supporting accompaniment" },
+        { "label": "interweaving lines", "prompt": "several independent melodic lines weaving around each other at once" },
+        { "label": "imitative entries", "prompt": "instruments entering one after another with the same melody, imitating each other" },
+        { "label": "chordal and blocky", "prompt": "instruments moving together in solid blocks of chords" },
+        { "label": "dense tutti", "prompt": "the entire ensemble playing at once, thick and full" },
+        { "label": "sparse and spare", "prompt": "very few notes, thin and open texture with silence around them" },
+        { "label": "call and response", "prompt": "one group answering another back and forth" },
+        { "label": "ostinato", "prompt": "a short pattern repeating over and over underneath" },
+        { "label": "drone or pedal point", "prompt": "a single low note held or repeated underneath everything" },
+        { "label": "tremolo strings", "prompt": "strings shivering with rapid tremolo bowing" },
+        { "label": "pizzicato", "prompt": "string players plucking the strings instead of bowing" },
+        { "label": "running scales", "prompt": "fast running scale passages up and down" },
+        { "label": "arpeggiated", "prompt": "broken chords rippling up and down as arpeggios" },
+        { "label": "sustained held chords", "prompt": "long sustained chords held without moving" },
+        { "label": "unison melody", "prompt": "everyone playing the very same melody together in unison" },
+        { "label": "solo over ensemble", "prompt": "a single soloist playing above a full accompanying ensemble" },
+        { "label": "fanfare", "prompt": "a bright ceremonial brass fanfare" },
+        { "label": "recitative", "prompt": "a singer declaiming freely in speech-like rhythm with sparse accompaniment" },
+        { "label": "cadenza", "prompt": "an unaccompanied virtuosic solo flourish, free and showy" }
+      ]
+    },
+
+    "dynamics": {
+      "select": "multi",
+      "description": "Loudness and its shape over the chunk.",
+      "terms": [
+        { "label": "very quiet", "prompt": "extremely soft and hushed, barely audible playing" },
+        { "label": "quiet", "prompt": "soft gentle quiet playing" },
+        { "label": "moderate volume", "prompt": "playing at a moderate comfortable volume" },
+        { "label": "loud", "prompt": "loud forceful playing" },
+        { "label": "thunderous", "prompt": "overwhelmingly loud and thunderous, the full ensemble at maximum power" },
+        { "label": "growing louder", "prompt": "gradually growing louder and louder, a long crescendo" },
+        { "label": "fading away", "prompt": "gradually growing quieter and fading away to nothing" },
+        { "label": "sudden accents", "prompt": "sudden sharp loud accents punctuating the music" },
+        { "label": "sharp contrasts", "prompt": "abrupt alternation between very loud and very soft" }
+      ]
+    },
+
+    "tempo_rhythm": {
+      "select": "single",
+      "description": "Speed and rhythmic character. Single-select — a chunk has one prevailing tempo.",
+      "terms": [
+        { "label": "very slow", "prompt": "extremely slow and stretched out, music that barely moves" },
+        { "label": "slow", "prompt": "slow unhurried music" },
+        { "label": "walking pace", "prompt": "music moving at a steady walking pace" },
+        { "label": "moderate", "prompt": "music at a moderate even tempo" },
+        { "label": "brisk", "prompt": "brisk lively music moving along quickly" },
+        { "label": "fast", "prompt": "fast energetic music" },
+        { "label": "very fast", "prompt": "extremely fast furious music, rushing headlong" },
+        { "label": "dance-like triple meter", "prompt": "lilting dance music in swaying three beat time, like a waltz or minuet" },
+        { "label": "march-like", "prompt": "steady marching music in firm duple time" },
+        { "label": "driving pulse", "prompt": "a relentless driving insistent rhythmic pulse" },
+        { "label": "free and unmetered", "prompt": "music with no steady beat, floating and rhythmically free" },
+        { "label": "flexible rubato", "prompt": "music that stretches and relaxes the tempo expressively" },
+        { "label": "syncopated", "prompt": "music with off-beat syncopated accents" },
+        { "label": "stately", "prompt": "slow grand ceremonial music, dignified and broad" }
+      ]
+    },
+
+    "mood": {
+      "select": "multi",
+      "description": "Affective character. Softer signal than instrumentation, but CLAP's caption training covers emotional descriptors reasonably well.",
+      "terms": [
+        { "label": "serene", "prompt": "calm serene peaceful music" },
+        { "label": "tender", "prompt": "tender gentle affectionate music" },
+        { "label": "melancholy", "prompt": "sad wistful melancholy music" },
+        { "label": "mournful", "prompt": "deeply grieving funereal mournful music" },
+        { "label": "yearning", "prompt": "longing yearning aching music" },
+        { "label": "noble", "prompt": "noble dignified music with great poise" },
+        { "label": "triumphant", "prompt": "triumphant victorious blazing music" },
+        { "label": "joyful", "prompt": "bright happy joyful music" },
+        { "label": "playful", "prompt": "light playful witty humorous music" },
+        { "label": "restless", "prompt": "restless agitated unsettled music" },
+        { "label": "stormy", "prompt": "violent stormy turbulent dramatic music" },
+        { "label": "ominous", "prompt": "dark ominous foreboding threatening music" },
+        { "label": "mysterious", "prompt": "mysterious veiled uncertain music" },
+        { "label": "ecstatic", "prompt": "soaring ecstatic rapturous music" },
+        { "label": "meditative", "prompt": "still inward meditative contemplative music" },
+        { "label": "solemn", "prompt": "solemn reverent sacred music" },
+        { "label": "heroic", "prompt": "bold heroic striving music" },
+        { "label": "intimate", "prompt": "quiet intimate private music, as if played for one listener" },
+        { "label": "majestic", "prompt": "vast majestic grand music" },
+        { "label": "anguished", "prompt": "anguished tormented desperate music" }
+      ]
+    },
+
+    "era_timbre": {
+      "select": "multi",
+      "description": "Period signals that are genuinely AUDIBLE — instrument construction and recording character, not composition date. A modern-instrument Bach recording will and should read as 'modern concert grand', not 'Baroque'.",
+      "terms": [
+        { "label": "harpsichord continuo", "prompt": "a harpsichord playing continuo accompaniment underneath, baroque style" },
+        { "label": "period gut strings", "prompt": "period instruments with gut strings, a rougher drier older string sound" },
+        { "label": "early music consort", "prompt": "an early music consort with recorders viols and lutes" },
+        { "label": "classical era clarity", "prompt": "a small clean classical era orchestra, transparent and balanced" },
+        { "label": "large romantic orchestra", "prompt": "a huge late romantic orchestra, rich thick and heavily scored" },
+        { "label": "modern concert grand", "prompt": "a modern concert grand piano, powerful and resonant" },
+        { "label": "cathedral reverb", "prompt": "music recorded in a huge stone church with long echoing reverberation" },
+        { "label": "dry close recording", "prompt": "a close dry studio recording with almost no room echo" },
+        { "label": "historical lo-fi", "prompt": "an old scratchy historical recording with surface noise and limited fidelity" },
+        { "label": "live audience", "prompt": "a live concert recording with audience noise and applause" }
+      ]
+    }
+  }
+}

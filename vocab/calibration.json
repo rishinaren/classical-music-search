@@ -1,0 +1,565 @@
+{
+  "$comment": [
+    "Per-term hubness baseline: mean cosine similarity of each vocabulary",
+    "term against a facet-spread sample of corpus audio. Subtracted from raw",
+    "similarity before the per-facet softmax so terms that score highly",
+    "against everything stop dominating. Regenerate with",
+    "scripts/build_calibration.py if vocab/facets.json or the CLAP",
+    "checkpoint changes."
+  ],
+  "model": "laion/larger_clap_music_and_speech",
+  "windows_sampled": 39,
+  "tracks_sampled": 13,
+  "terms": [
+    {
+      "facet": "instrumentation",
+      "label": "solo piano",
+      "baseline": 0.077141
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo harpsichord",
+      "baseline": 0.111795
+    },
+    {
+      "facet": "instrumentation",
+      "label": "fortepiano",
+      "baseline": 0.077798
+    },
+    {
+      "facet": "instrumentation",
+      "label": "pipe organ",
+      "baseline": 0.27228
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo violin",
+      "baseline": 0.220861
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo cello",
+      "baseline": 0.250643
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo viola",
+      "baseline": 0.285815
+    },
+    {
+      "facet": "instrumentation",
+      "label": "double bass",
+      "baseline": 0.167387
+    },
+    {
+      "facet": "instrumentation",
+      "label": "violin and piano",
+      "baseline": 0.264868
+    },
+    {
+      "facet": "instrumentation",
+      "label": "cello and piano",
+      "baseline": 0.293758
+    },
+    {
+      "facet": "instrumentation",
+      "label": "string quartet",
+      "baseline": 0.320854
+    },
+    {
+      "facet": "instrumentation",
+      "label": "piano trio",
+      "baseline": 0.323981
+    },
+    {
+      "facet": "instrumentation",
+      "label": "string orchestra",
+      "baseline": 0.350041
+    },
+    {
+      "facet": "instrumentation",
+      "label": "full symphony orchestra",
+      "baseline": 0.409541
+    },
+    {
+      "facet": "instrumentation",
+      "label": "chamber orchestra",
+      "baseline": 0.425194
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo flute",
+      "baseline": 0.218247
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo oboe",
+      "baseline": 0.126144
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo clarinet",
+      "baseline": 0.210812
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo bassoon",
+      "baseline": 0.180001
+    },
+    {
+      "facet": "instrumentation",
+      "label": "woodwind ensemble",
+      "baseline": 0.287815
+    },
+    {
+      "facet": "instrumentation",
+      "label": "french horn",
+      "baseline": 0.309491
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo trumpet",
+      "baseline": 0.232866
+    },
+    {
+      "facet": "instrumentation",
+      "label": "brass ensemble",
+      "baseline": 0.291979
+    },
+    {
+      "facet": "instrumentation",
+      "label": "trombone",
+      "baseline": 0.260547
+    },
+    {
+      "facet": "instrumentation",
+      "label": "timpani",
+      "baseline": 0.088954
+    },
+    {
+      "facet": "instrumentation",
+      "label": "percussion",
+      "baseline": 0.185141
+    },
+    {
+      "facet": "instrumentation",
+      "label": "harp",
+      "baseline": 0.170772
+    },
+    {
+      "facet": "instrumentation",
+      "label": "classical guitar",
+      "baseline": -0.002639
+    },
+    {
+      "facet": "instrumentation",
+      "label": "lute",
+      "baseline": 0.127455
+    },
+    {
+      "facet": "instrumentation",
+      "label": "mixed choir",
+      "baseline": 0.413824
+    },
+    {
+      "facet": "instrumentation",
+      "label": "male voices",
+      "baseline": 0.094015
+    },
+    {
+      "facet": "instrumentation",
+      "label": "boys choir",
+      "baseline": 0.172783
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo soprano",
+      "baseline": 0.175897
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo tenor",
+      "baseline": 0.197861
+    },
+    {
+      "facet": "instrumentation",
+      "label": "solo bass voice",
+      "baseline": -0.040467
+    },
+    {
+      "facet": "instrumentation",
+      "label": "voice with orchestra",
+      "baseline": 0.362256
+    },
+    {
+      "facet": "instrumentation",
+      "label": "organ and choir",
+      "baseline": 0.277173
+    },
+    {
+      "facet": "texture",
+      "label": "unaccompanied solo",
+      "baseline": 0.263357
+    },
+    {
+      "facet": "texture",
+      "label": "melody with accompaniment",
+      "baseline": 0.261738
+    },
+    {
+      "facet": "texture",
+      "label": "interweaving lines",
+      "baseline": 0.282602
+    },
+    {
+      "facet": "texture",
+      "label": "imitative entries",
+      "baseline": 0.248822
+    },
+    {
+      "facet": "texture",
+      "label": "chordal and blocky",
+      "baseline": 0.264682
+    },
+    {
+      "facet": "texture",
+      "label": "dense tutti",
+      "baseline": 0.388381
+    },
+    {
+      "facet": "texture",
+      "label": "sparse and spare",
+      "baseline": 0.122053
+    },
+    {
+      "facet": "texture",
+      "label": "call and response",
+      "baseline": -0.046877
+    },
+    {
+      "facet": "texture",
+      "label": "ostinato",
+      "baseline": 0.1965
+    },
+    {
+      "facet": "texture",
+      "label": "drone or pedal point",
+      "baseline": 0.043928
+    },
+    {
+      "facet": "texture",
+      "label": "tremolo strings",
+      "baseline": 0.117419
+    },
+    {
+      "facet": "texture",
+      "label": "pizzicato",
+      "baseline": 0.190354
+    },
+    {
+      "facet": "texture",
+      "label": "running scales",
+      "baseline": 0.374788
+    },
+    {
+      "facet": "texture",
+      "label": "arpeggiated",
+      "baseline": 0.180607
+    },
+    {
+      "facet": "texture",
+      "label": "sustained held chords",
+      "baseline": 0.116224
+    },
+    {
+      "facet": "texture",
+      "label": "unison melody",
+      "baseline": 0.365668
+    },
+    {
+      "facet": "texture",
+      "label": "solo over ensemble",
+      "baseline": 0.370351
+    },
+    {
+      "facet": "texture",
+      "label": "fanfare",
+      "baseline": 0.178006
+    },
+    {
+      "facet": "texture",
+      "label": "recitative",
+      "baseline": 0.320679
+    },
+    {
+      "facet": "texture",
+      "label": "cadenza",
+      "baseline": 0.336227
+    },
+    {
+      "facet": "dynamics",
+      "label": "very quiet",
+      "baseline": 0.033358
+    },
+    {
+      "facet": "dynamics",
+      "label": "quiet",
+      "baseline": 0.03474
+    },
+    {
+      "facet": "dynamics",
+      "label": "moderate volume",
+      "baseline": 0.20956
+    },
+    {
+      "facet": "dynamics",
+      "label": "loud",
+      "baseline": 0.124323
+    },
+    {
+      "facet": "dynamics",
+      "label": "thunderous",
+      "baseline": 0.245947
+    },
+    {
+      "facet": "dynamics",
+      "label": "growing louder",
+      "baseline": 0.170988
+    },
+    {
+      "facet": "dynamics",
+      "label": "fading away",
+      "baseline": 0.128323
+    },
+    {
+      "facet": "dynamics",
+      "label": "sudden accents",
+      "baseline": 0.109942
+    },
+    {
+      "facet": "dynamics",
+      "label": "sharp contrasts",
+      "baseline": 0.081135
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "very slow",
+      "baseline": 0.191296
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "slow",
+      "baseline": 0.246317
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "walking pace",
+      "baseline": 0.097268
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "moderate",
+      "baseline": 0.066159
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "brisk",
+      "baseline": 0.129465
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "fast",
+      "baseline": 0.136001
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "very fast",
+      "baseline": 0.165704
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "dance-like triple meter",
+      "baseline": 0.293045
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "march-like",
+      "baseline": 0.189967
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "driving pulse",
+      "baseline": 0.04508
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "free and unmetered",
+      "baseline": 0.240147
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "flexible rubato",
+      "baseline": 0.250954
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "syncopated",
+      "baseline": 0.12073
+    },
+    {
+      "facet": "tempo_rhythm",
+      "label": "stately",
+      "baseline": 0.160012
+    },
+    {
+      "facet": "mood",
+      "label": "serene",
+      "baseline": 0.210938
+    },
+    {
+      "facet": "mood",
+      "label": "tender",
+      "baseline": 0.248512
+    },
+    {
+      "facet": "mood",
+      "label": "melancholy",
+      "baseline": 0.108256
+    },
+    {
+      "facet": "mood",
+      "label": "mournful",
+      "baseline": 0.156912
+    },
+    {
+      "facet": "mood",
+      "label": "yearning",
+      "baseline": 0.233679
+    },
+    {
+      "facet": "mood",
+      "label": "noble",
+      "baseline": 0.310119
+    },
+    {
+      "facet": "mood",
+      "label": "triumphant",
+      "baseline": 0.249674
+    },
+    {
+      "facet": "mood",
+      "label": "joyful",
+      "baseline": 0.179629
+    },
+    {
+      "facet": "mood",
+      "label": "playful",
+      "baseline": 0.132376
+    },
+    {
+      "facet": "mood",
+      "label": "restless",
+      "baseline": 0.028021
+    },
+    {
+      "facet": "mood",
+      "label": "stormy",
+      "baseline": 0.177593
+    },
+    {
+      "facet": "mood",
+      "label": "ominous",
+      "baseline": 0.132085
+    },
+    {
+      "facet": "mood",
+      "label": "mysterious",
+      "baseline": 0.144508
+    },
+    {
+      "facet": "mood",
+      "label": "ecstatic",
+      "baseline": 0.2495
+    },
+    {
+      "facet": "mood",
+      "label": "meditative",
+      "baseline": 0.160216
+    },
+    {
+      "facet": "mood",
+      "label": "solemn",
+      "baseline": 0.310014
+    },
+    {
+      "facet": "mood",
+      "label": "heroic",
+      "baseline": 0.223859
+    },
+    {
+      "facet": "mood",
+      "label": "intimate",
+      "baseline": 0.27005
+    },
+    {
+      "facet": "mood",
+      "label": "majestic",
+      "baseline": 0.273997
+    },
+    {
+      "facet": "mood",
+      "label": "anguished",
+      "baseline": 0.290356
+    },
+    {
+      "facet": "era_timbre",
+      "label": "harpsichord continuo",
+      "baseline": 0.186673
+    },
+    {
+      "facet": "era_timbre",
+      "label": "period gut strings",
+      "baseline": 0.198523
+    },
+    {
+      "facet": "era_timbre",
+      "label": "early music consort",
+      "baseline": 0.339829
+    },
+    {
+      "facet": "era_timbre",
+      "label": "classical era clarity",
+      "baseline": 0.452756
+    },
+    {
+      "facet": "era_timbre",
+      "label": "large romantic orchestra",
+      "baseline": 0.357943
+    },
+    {
+      "facet": "era_timbre",
+      "label": "modern concert grand",
+      "baseline": 0.221838
+    },
+    {
+      "facet": "era_timbre",
+      "label": "cathedral reverb",
+      "baseline": 0.168333
+    },
+    {
+      "facet": "era_timbre",
+      "label": "dry close recording",
+      "baseline": 0.037314
+    },
+    {
+      "facet": "era_timbre",
+      "label": "historical lo-fi",
+      "baseline": 0.140719
+    },
+    {
+      "facet": "era_timbre",
+      "label": "live audience",
+      "baseline": 0.156464
+    }
+  ]
+}

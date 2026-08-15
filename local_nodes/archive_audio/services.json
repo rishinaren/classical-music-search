@@ -1,0 +1,113 @@
+{
+	//
+	// Required:
+	//		The displayable name of this node
+	//
+	"title": "Streaming Audio Fetch",
+	//
+	// Required:
+	//		The protocol is the endpoint protocol
+	//
+	"protocol": "archive_audio://",
+	//
+	// Required:
+	//		Class type of the node - what it does
+	//
+	"classType": ["audio"],
+	//
+	// Required:
+	//		Network-bound, not compute-bound - no accelerator needed
+	//
+	"capabilities": [],
+	//
+	// Optional:
+	//		Register as a filter so it can sit mid-pipeline
+	//
+	"register": "filter",
+	//
+	// Optional:
+	//		Python node; local nodes import as local_nodes.<name>
+	//
+	"node": "python",
+	"path": "local_nodes.archive_audio",
+	//
+	// Required:
+	//		The prefix map when added/removed when converting URLs <=> paths
+	//
+	"prefix": "audio",
+	//
+	// Optional:
+	//		Description shown in the component catalog
+	//
+	"description": ["Streams remote audio from any HTTP(S) URL onto the audio lane, block by block, without ", "writing anything to local disk. Accepts a bare URL, a newline-separated list, or JSON objects ", "carrying track metadata alongside the URL. Transient HTTP failures are retried with backoff and ", "an individual bad URL is skipped rather than abandoning the rest of the batch. Format ", "normalisation is left to the downstream embedding node, so audio passes through in its original ", "encoding and is never buffered to disk here."],
+	//
+	// Optional:
+	//	  The icon is the icon to display in the UI for this node
+	//
+	"icon": "archive_audio.svg",
+	//
+	// Optional:
+	//		As a pipe component, define what this pipe component takes
+	//		and what it produces
+	//
+	"lanes": {
+		"text": ["audio"]
+	},
+	//
+	//	Required:
+	//		Every service must declare a preconfig section -- the engine raises
+	//		"does not have a preconfig section" at pipeline load otherwise. For a
+	//		node with no model variants this is a single "default" profile, and
+	//		it is the right home for the node's default values.
+	//
+	"preconfig": {
+		"default": "default",
+		"profiles": {
+			"default": {
+				"timeout": 180,
+				"retries": 3,
+				"user_agent": "classical-search/1.0"
+			}
+		}
+	},
+	//
+	//	Optional:
+	//		Rendering hints for the canvas tile
+	//
+	"tile": ["Timeout: ${parameters.fetch.timeout}s", "Retries: ${parameters.fetch.retries}"],
+	//
+	// Optional:
+	//		Local field definitions rendered as the node's config form
+	//
+	"fields": {
+		"fetch.timeout": {
+			"type": "number",
+			"title": "Timeout (seconds)",
+			"default": 180,
+			"description": "Per-request socket timeout. LP-length movements can exceed 25 minutes, so keep this generous."
+		},
+		"fetch.retries": {
+			"type": "number",
+			"title": "Retry attempts",
+			"default": 3,
+			"description": "Retries on 408/429/5xx with exponential backoff. The body is downloaded in full before any of it is passed on, so a retry can never append a second copy to a partial first one — that corruption previously failed ~15% of a run with 'Invalid data found when processing input'."
+		},
+		"fetch.user_agent": {
+			"type": "string",
+			"title": "User agent",
+			"default": "classical-search/1.0",
+			"description": "Sent with every request. A descriptive value keeps our traffic identifiable to the archive being streamed from."
+		}
+	},
+	//
+	// Required:
+	//		Defines the fields (shape) of the service
+	//
+	"shape": [
+		{
+			"section": "Pipe",
+			"title": "Streaming Audio Fetch",
+			"properties": ["fetch.timeout", "fetch.retries", "fetch.user_agent"]
+		}
+	]
+}

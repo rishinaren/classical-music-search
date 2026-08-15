@@ -1,0 +1,222 @@
+{
+  "$comment": [
+    "Tracks from corpus/hour_batch.json with no vectors in classical-clap.",
+    "Object names are content-derived, so re-ingesting these is",
+    "idempotent — each replaces only itself and fills its own gap."
+  ],
+  "track_count": 14,
+  "total_minutes": 40.0,
+  "tracks": [
+    {
+      "id": "lp_sonata-concerto-lovers-suite-royale_sylvia-marlowe-elliott-carter-manuel-de::disc1/01.01. Sonata For Flute, Oboe, Cello And Harpsichord: I. Risoluto.mp3",
+      "url": "https://archive.org/download/lp_sonata-concerto-lovers-suite-royale_sylvia-marlowe-elliott-carter-manuel-de/disc1/01.01.%20Sonata%20For%20Flute%2C%20Oboe%2C%20Cello%20And%20Harpsichord%3A%20I.%20Risoluto.mp3",
+      "track_title": "Sonata For Flute, Oboe, Cello And Harpsichord: I. Risoluto",
+      "album_title": "Sonata / Concerto / Lovers / Suite Royale",
+      "creators": [
+        "Sylvia Marlowe",
+        "Elliott Carter",
+        "Manuel De Falla",
+        "Ned Rorem",
+        "Henri Sauguet"
+      ],
+      "year": "1965",
+      "source_item": "lp_sonata-concerto-lovers-suite-royale_sylvia-marlowe-elliott-carter-manuel-de",
+      "duration_sec": 192.0,
+      "facet_hint": "solo_cello"
+    },
+    {
+      "id": "lp_french-horn-masterpieces-russian-and-fr_james-stagliano-paul-ulanowsky::disc1/01.04. Gilere Intermezzo.mp3",
+      "url": "https://archive.org/download/lp_french-horn-masterpieces-russian-and-fr_james-stagliano-paul-ulanowsky/disc1/01.04.%20Gilere%20Intermezzo.mp3",
+      "track_title": "Gilere Intermezzo",
+      "album_title": "French Horn Masterpieces (Russian And French Compositions For French Horn And Piano)",
+      "creators": [
+        "James Stagliano",
+        "Paul Ulanowsky"
+      ],
+      "year": "1971",
+      "source_item": "lp_french-horn-masterpieces-russian-and-fr_james-stagliano-paul-ulanowsky",
+      "duration_sec": 107.0,
+      "facet_hint": "solo_piano"
+    },
+    {
+      "id": "lp_the-harp-and-the-french-impressionists_maurice-ravel-albert-roussel-claude-debuss::disc1/01.02. Serenade For Flute, Violin, Viola, Cello And Harp, Op. 30: Allegro.mp3",
+      "url": "https://archive.org/download/lp_the-harp-and-the-french-impressionists_maurice-ravel-albert-roussel-claude-debuss/disc1/01.02.%20Serenade%20For%20Flute%2C%20Violin%2C%20Viola%2C%20Cello%20And%20Harp%2C%20Op.%2030%3A%20Allegro.mp3",
+      "track_title": "Serenade For Flute, Violin, Viola, Cello And Harp, Op. 30: Allegro",
+      "album_title": "The Harp And The French Impressionists",
+      "creators": [
+        "Maurice Ravel",
+        "Albert Roussel",
+        "Claude Debussy",
+        "Helga Storck"
+      ],
+      "year": "1969",
+      "source_item": "lp_the-harp-and-the-french-impressionists_maurice-ravel-albert-roussel-claude-debuss",
+      "duration_sec": 261.3,
+      "facet_hint": "solo_violin"
+    },
+    {
+      "id": "lp_jazz-loves-bach_the-wayland-quartet::disc1/01.04. Prelude: D Major.mp3",
+      "url": "https://archive.org/download/lp_jazz-loves-bach_the-wayland-quartet/disc1/01.04.%20Prelude%3A%20D%20Major.mp3",
+      "track_title": "Prelude: D Major",
+      "album_title": "Jazz Loves Bach",
+      "creators": [
+        "The Wayland Quartet"
+      ],
+      "year": "1967",
+      "source_item": "lp_jazz-loves-bach_the-wayland-quartet",
+      "duration_sec": 100.9,
+      "facet_hint": "string_quartet"
+    },
+    {
+      "id": "lp_the-great-cantatas-of-johann-sebastian-bac_johann-sebastian-bach-friederike-sailer-cl_0::disc1/02.02. Recitativo - duet: Soprano-Tenor.mp3",
+      "url": "https://archive.org/download/lp_the-great-cantatas-of-johann-sebastian-bac_johann-sebastian-bach-friederike-sailer-cl_0/disc1/02.02.%20Recitativo%20-%20duet%3A%20Soprano-Tenor.mp3",
+      "track_title": "Recitativo - duet: Soprano-Tenor",
+      "album_title": "The Great Cantatas of Johann Sebastian Bach - Cantatas No. 26, 61 and 130",
+      "creators": [
+        "Johann Sebastian Bach",
+        "Friederike Sailer",
+        "Claudia Hellmann",
+        "Helmut Krebs",
+        "Erich Wenk",
+        "Heinrich-Schütz-Chor Heilbronn",
+        "Südwestdeutsches Kammerorchester",
+        "Fritz Werner"
+      ],
+      "year": "1963",
+      "source_item": "lp_the-great-cantatas-of-johann-sebastian-bac_johann-sebastian-bach-friederike-sailer-cl_0",
+      "duration_sec": 82.6,
+      "facet_hint": "voice"
+    },
+    {
+      "id": "lp_five-concerti_antonio-vivaldi-orchestra-dellangelicum::disc1/01.01. Concerto In G Major For Strings & Harpsichord, \"Alla Rustica\", F.XI n.11.mp3",
+      "url": "https://archive.org/download/lp_five-concerti_antonio-vivaldi-orchestra-dellangelicum/disc1/01.01.%20Concerto%20In%20G%20Major%20For%20Strings%20%26%20Harpsichord%2C%20%22Alla%20Rustica%22%2C%20F.XI%20n.11.mp3",
+      "track_title": "Concerto In G Major For Strings & Harpsichord, \"Alla Rustica\", F.XI n.11",
+      "album_title": "Five Concerti",
+      "creators": [
+        "Antonio Vivaldi",
+        "Orchestra Dell'Angelicum Di Milano",
+        "Emilio Suvini"
+      ],
+      "year": "1967",
+      "source_item": "lp_five-concerti_antonio-vivaldi-orchestra-dellangelicum",
+      "duration_sec": 264.3,
+      "facet_hint": "winds"
+    },
+    {
+      "id": "lp_napolon-1er-marches-de-lempire_batterie-fanfare-de-la-musique-des-gardien::disc1/02.01. Salut Des Aigles.mp3",
+      "url": "https://archive.org/download/lp_napolon-1er-marches-de-lempire_batterie-fanfare-de-la-musique-des-gardien/disc1/02.01.%20Salut%20Des%20Aigles.mp3",
+      "track_title": "Salut Des Aigles",
+      "album_title": "Napoléon 1er - Marches de l'Empire",
+      "creators": [
+        "Batterie Fanfare De La Musique Des Gardiens De La Paix",
+        "Désiré Dondeyne",
+        "Harmonie Des Gardiens De La Paix De Paris",
+        "Jean Rollin"
+      ],
+      "year": "1965",
+      "source_item": "lp_napolon-1er-marches-de-lempire_batterie-fanfare-de-la-musique-des-gardien",
+      "duration_sec": 74.2,
+      "facet_hint": "brass"
+    },
+    {
+      "id": "lp_motets-and-chorales_schola-cantorum::disc1/02.02. Aria.mp3",
+      "url": "https://archive.org/download/lp_motets-and-chorales_schola-cantorum/disc1/02.02.%20Aria.mp3",
+      "track_title": "Aria",
+      "album_title": "Motets and Chorales",
+      "creators": [
+        "Schola Cantorum"
+      ],
+      "year": "1950",
+      "source_item": "lp_motets-and-chorales_schola-cantorum",
+      "duration_sec": 156.4,
+      "facet_hint": "choral"
+    },
+    {
+      "id": "lp_2-triosonaten-4-duette-canzona-allabrev_johann-sebastian-bach-helmut-walcha::disc1/02.03. Vier Duette, BWV 802—805 (Aus Dem Dritten Teil Der Clavier-Übung): 3. Duetto III G-Dur.mp3",
+      "url": "https://archive.org/download/lp_2-triosonaten-4-duette-canzona-allabrev_johann-sebastian-bach-helmut-walcha/disc1/02.03.%20Vier%20Duette%2C%20BWV%20802%E2%80%94805%20%28Aus%20Dem%20Dritten%20Teil%20Der%20Clavier-%C3%9Cbung%29%3A%203.%20Duetto%20III%20G-Dur.mp3",
+      "track_title": "Vier Duette, BWV 802—805 (Aus Dem Dritten Teil Der Clavier-Übung): 3. Duetto III G-Dur",
+      "album_title": "2 Triosonaten ▪ 4 Duette / Canzona • Allabreve",
+      "creators": [
+        "Johann Sebastian Bach",
+        "Helmut Walcha"
+      ],
+      "year": "1971",
+      "source_item": "lp_2-triosonaten-4-duette-canzona-allabrev_johann-sebastian-bach-helmut-walcha",
+      "duration_sec": 187.5,
+      "facet_hint": "early_music"
+    },
+    {
+      "id": "lp_a-childs-introduction-to-the-orchestra_alec-wilder-marshall-barer-mitch-miller::disc1/01.04. Muldoon The Badsoon.mp3",
+      "url": "https://archive.org/download/lp_a-childs-introduction-to-the-orchestra_alec-wilder-marshall-barer-mitch-miller/disc1/01.04.%20Muldoon%20The%20Badsoon.mp3",
+      "track_title": "Muldoon The Badsoon",
+      "album_title": "A Child’s Introduction To The Orchestra",
+      "creators": [
+        "Alec Wilder",
+        "Marshall Barer",
+        "Mitch Miller"
+      ],
+      "year": "1967",
+      "source_item": "lp_a-childs-introduction-to-the-orchestra_alec-wilder-marshall-barer-mitch-miller",
+      "duration_sec": 168.8,
+      "facet_hint": "guitar_harp"
+    },
+    {
+      "id": "lp_sonata-in-d-minor-trio-in-e-minor-trio-i_georg-philipp-telemann-quatuor-instrumenta_0::disc1/01.01. Sonata In D Minor For Flute, Oboe & Continuo: Largo.mp3",
+      "url": "https://archive.org/download/lp_sonata-in-d-minor-trio-in-e-minor-trio-i_georg-philipp-telemann-quatuor-instrumenta_0/disc1/01.01.%20Sonata%20In%20D%20Minor%20For%20Flute%2C%20Oboe%20%26%20Continuo%3A%20Largo.mp3",
+      "track_title": "Sonata In D Minor For Flute, Oboe & Continuo: Largo",
+      "album_title": "Sonata In D Minor • Trio In E Minor • Trio In D Major • Sonata For Oboe & Harpsichord In E Flat Major",
+      "creators": [
+        "Georg Philipp Telemann",
+        "Quatuor Instrumental Maxence Larrieu"
+      ],
+      "year": "1965",
+      "source_item": "lp_sonata-in-d-minor-trio-in-e-minor-trio-i_georg-philipp-telemann-quatuor-instrumenta_0",
+      "duration_sec": 126.4,
+      "facet_hint": "harpsichord"
+    },
+    {
+      "id": "lp_piano-moods_diana-lynn-paul-weston-and-his-orchestr::disc1/01.03. You'd Be So Nice To Come Home To.mp3",
+      "url": "https://archive.org/download/lp_piano-moods_diana-lynn-paul-weston-and-his-orchestr/disc1/01.03.%20You%27d%20Be%20So%20Nice%20To%20Come%20Home%20To.mp3",
+      "track_title": "You'd Be So Nice To Come Home To",
+      "album_title": "Piano Moods",
+      "creators": [
+        "Diana Lynn",
+        "Paul Weston And His Orchestra"
+      ],
+      "year": "1950",
+      "source_item": "lp_piano-moods_diana-lynn-paul-weston-and-his-orchestr",
+      "duration_sec": 188.0,
+      "facet_hint": "orchestral"
+    },
+    {
+      "id": "lp_organ-music-at-the-time-of-schtz_helmut-tramnitz_0::disc1/01.03. Fantasia.mp3",
+      "url": "https://archive.org/download/lp_organ-music-at-the-time-of-schtz_helmut-tramnitz_0/disc1/01.03.%20Fantasia.mp3",
+      "track_title": "Fantasia",
+      "album_title": "Organ Music At The Time Of Schütz",
+      "creators": [
+        "Helmut Tramnitz"
+      ],
+      "year": "1965",
+      "source_item": "lp_organ-music-at-the-time-of-schtz_helmut-tramnitz_0",
+      "duration_sec": 285.9,
+      "facet_hint": "pipe_organ"
+    },
+    {
+      "id": "lp_sonata-concerto-lovers-suite-royale_sylvia-marlowe-elliott-carter-manuel-de::disc1/02.01. Concerto For Harpsichord, Flute, Oboe, Clarinet, Violin And Cello: I. Allegro.mp3",
+      "url": "https://archive.org/download/lp_sonata-concerto-lovers-suite-royale_sylvia-marlowe-elliott-carter-manuel-de/disc1/02.01.%20Concerto%20For%20Harpsichord%2C%20Flute%2C%20Oboe%2C%20Clarinet%2C%20Violin%20And%20Cello%3A%20I.%20Allegro.mp3",
+      "track_title": "Concerto For Harpsichord, Flute, Oboe, Clarinet, Violin And Cello: I. Allegro",
+      "album_title": "Sonata / Concerto / Lovers / Suite Royale",
+      "creators": [
+        "Sylvia Marlowe",
+        "Elliott Carter",
+        "Manuel De Falla",
+        "Ned Rorem",
+        "Henri Sauguet"
+      ],
+      "year": "1965",
+      "source_item": "lp_sonata-concerto-lovers-suite-royale_sylvia-marlowe-elliott-carter-manuel-de",
+      "duration_sec": 206.0,
+      "facet_hint": "solo_cello"
+    }
+  ]
+}

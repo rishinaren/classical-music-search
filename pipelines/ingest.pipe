@@ -1,0 +1,356 @@
+{
+  "viewport": {
+    "x": 40,
+    "y": 60,
+    "zoom": 0.75
+  },
+  "name": "Classical ingest",
+  "description": "Streams a recording from the archive, embeds it in 10s windows with CLAP, and writes both retrieval layers: raw audio vectors to index A, and LLM-written section descriptions to index B. Audio is never stored — it is decoded, embedded and discarded.",
+  "components": [
+    {
+      "id": "webhook_1",
+      "provider": "webhook",
+      "name": "Track URLs",
+      "description": "Receives the track URLs to ingest, sent by scripts/ingest.py",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "webhook"
+      },
+      "ui": {
+        "position": {
+          "x": 0,
+          "y": 240
+        },
+        "measured": {
+          "width": 176,
+          "height": 61
+        },
+        "data": {
+          "provider": "webhook",
+          "class": [
+            "source"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      }
+    },
+    {
+      "id": "archive_audio_1",
+      "provider": "archive_audio",
+      "name": "Stream audio",
+      "description": "Streams each URL block by block; nothing is written to local disk",
+      "config": {
+        "profile": "default",
+        "timeout": 180,
+        "retries": 3,
+        "user_agent": "classical-search/1.0",
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 240,
+          "y": 240
+        },
+        "measured": {
+          "width": 176,
+          "height": 84
+        },
+        "data": {
+          "provider": "archive_audio",
+          "class": [
+            "audio"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "text",
+          "from": "webhook_1"
+        }
+      ]
+    },
+    {
+      "id": "clap_embed_1",
+      "provider": "clap_embed",
+      "name": "CLAP embed",
+      "description": "Decodes to 48kHz mono, slices into 10s windows at 5s hop, embeds and facet-scores each",
+      "config": {
+        "profile": "music_speech",
+        "device": "${ROCKETRIDE_CLAP_DEVICE}",
+        "cache_dir": "${ROCKETRIDE_CLAP_CACHE}",
+        "chunk_seconds": 10,
+        "hop_seconds": 5,
+        "vocab_path": "${ROCKETRIDE_VOCAB_PATH}",
+        "calibration_path": "${ROCKETRIDE_CALIBRATION_PATH}",
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 480,
+          "y": 240
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "clap_embed",
+          "class": [
+            "embedding"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "audio",
+          "from": "archive_audio_1"
+        }
+      ]
+    },
+    {
+      "id": "pinecone_audio_1",
+      "provider": "pinecone",
+      "name": "Index A — audio",
+      "description": "512-d CLAP vectors. Terminal node: the store consumes documents and emits nothing.",
+      "config": {
+        "profile": "serverless-dense",
+        "serverless-dense": {
+          "apikey": "${ROCKETRIDE_PINECONE_KEY}",
+          "collection": "${ROCKETRIDE_PINECONE_INDEX_AUDIO}",
+          "serverName": "pinecone_audio"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 760,
+          "y": 80
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "pinecone",
+          "class": [
+            "store"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "clap_embed_1"
+        }
+      ]
+    },
+    {
+      "id": "section_group_1",
+      "provider": "section_group",
+      "name": "Group sections",
+      "description": "Merges consecutive similar chunks into musical sections",
+      "config": {
+        "profile": "default",
+        "similarity_threshold": 0.88,
+        "min_section_seconds": 20,
+        "max_section_seconds": 90,
+        "max_labels": 3,
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 760,
+          "y": 400
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "section_group",
+          "class": [
+            "preprocessor"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "clap_embed_1"
+        }
+      ]
+    },
+    {
+      "id": "describe_section_1",
+      "provider": "describe_section",
+      "name": "Describe sections",
+      "description": "Writes a short description per section from the labels — it never hears the audio",
+      "config": {
+        "profile": "default",
+        "max_words": 45,
+        "batch_size": 1,
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 1000,
+          "y": 400
+        },
+        "measured": {
+          "width": 176,
+          "height": 84
+        },
+        "data": {
+          "provider": "describe_section",
+          "class": [
+            "text"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "section_group_1"
+        }
+      ]
+    },
+    {
+      "id": "llm_openai_1",
+      "provider": "llm_openai",
+      "name": "Description LLM",
+      "description": "Controlled by describe_section_1 over the control plane, not a data lane",
+      "config": {
+        "profile": "${ROCKETRIDE_DESCRIBE_MODEL}",
+        "openai-5-mini": {
+          "apikey": "${ROCKETRIDE_OPENAI_KEY}"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 1000,
+          "y": 580
+        },
+        "measured": {
+          "width": 176,
+          "height": 84
+        },
+        "data": {
+          "provider": "llm_openai",
+          "class": [
+            "llm"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "control": [
+        {
+          "classType": "llm",
+          "from": "describe_section_1"
+        }
+      ]
+    },
+    {
+      "id": "embedding_openai_1",
+      "provider": "embedding_openai",
+      "name": "Embed descriptions",
+      "description": "1536-d text vectors over the written descriptions",
+      "config": {
+        "profile": "text-embedding-3-small",
+        "text-embedding-3-small": {
+          "apikey": "${ROCKETRIDE_OPENAI_KEY}"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 1240,
+          "y": 400
+        },
+        "measured": {
+          "width": 176,
+          "height": 84
+        },
+        "data": {
+          "provider": "embedding_openai",
+          "class": [
+            "embedding"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "describe_section_1"
+        }
+      ]
+    },
+    {
+      "id": "pinecone_text_1",
+      "provider": "pinecone",
+      "name": "Index B — descriptions",
+      "description": "1536-d text vectors. A separate index because a Pinecone index is fixed-dimension.",
+      "config": {
+        "profile": "serverless-dense",
+        "serverless-dense": {
+          "apikey": "${ROCKETRIDE_PINECONE_KEY}",
+          "collection": "${ROCKETRIDE_PINECONE_INDEX_TEXT}",
+          "serverName": "pinecone_text"
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 1480,
+          "y": 400
+        },
+        "measured": {
+          "width": 176,
+          "height": 96
+        },
+        "data": {
+          "provider": "pinecone",
+          "class": [
+            "store"
+          ],
+          "type": "default",
+          "content": ""
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "embedding_openai_1"
+        }
+      ]
+    }
+  ],
+  "source": "webhook_1",
+  "project_id": "21b4c1cf-785f-40d8-b241-d86ed04a6972",
+  "version": 1
+}

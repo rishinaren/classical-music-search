@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cloud: the work happens off this machine -->
+  <path d="M14 30 a7 7 0 0 1 0.6 -13.9 a9.5 9.5 0 0 1 18.1 2.4 a6.5 6.5 0 0 1 -1.2 12.9 Z" />
+  <!-- Query up, ranked hits back down -->
+  <path d="M19 36 L19 43" />
+  <path d="M16 40 L19 43 L22 40" />
+  <path d="M29 43 L29 36" />
+  <path d="M26 39 L29 36 L32 39" />
+</svg>

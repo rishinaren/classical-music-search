@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Many small chunks on top -->
+  <path d="M5 12 h4 M11 12 h4 M17 12 h4 M23 12 h4 M29 12 h4 M35 12 h4 M41 12 h2" stroke-width="3" />
+  <!-- Collapsing arrows -->
+  <path d="M11 18 l4 5 M24 18 v5 M37 18 l-4 5" stroke-width="1.6" />
+  <!-- Fewer, longer sections below -->
+  <path d="M5 30 h12 M20 30 h9 M32 30 h11" stroke-width="4" />
+  <!-- Boundary ticks -->
+  <path d="M18.5 36 v4 M30.5 36 v4" stroke-width="1.6" />
+</svg>

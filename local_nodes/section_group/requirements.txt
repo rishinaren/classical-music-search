@@ -1,0 +1,1 @@
+# Standard library only — grouping is plain arithmetic over chunk vectors.

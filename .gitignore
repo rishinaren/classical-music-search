@@ -1,0 +1,22 @@
+# Credentials — never commit. Copy .env.example to .env and fill it in.
+.env
+
+# CLAP checkpoint cache (~1.7 GB)
+.models/
+
+# Per-track decode scratch; audio here is transient by design
+.scratch/
+
+# Local run logs and personal development notes
+INGEST_HEALTH.log
+TRANSCRIPT.txt
+NOTES-narrative.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store

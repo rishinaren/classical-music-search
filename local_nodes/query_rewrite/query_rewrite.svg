@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Magnifier: the incoming query -->
+  <circle cx="17" cy="17" r="9" />
+  <path d="M23.5 23.5 L31 31" />
+  <!-- Vague squiggle inside becomes a clean line: the rewrite -->
+  <path d="M12 17 q2.5 -3 5 0 t5 0" stroke-width="1.8" />
+  <!-- Arrow out to sharpened terms -->
+  <path d="M30 38 h10" />
+  <path d="M37 35 l3 3 -3 3" />
+  <path d="M8 38 h18" stroke-width="1.8" stroke-dasharray="3 3" />
+</svg>

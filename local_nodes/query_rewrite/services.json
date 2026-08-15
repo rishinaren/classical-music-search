@@ -1,0 +1,102 @@
+{
+	//
+	// Required:
+	//		The displayable name of this node
+	//
+	"title": "Query Rewrite",
+	//
+	// Required:
+	//		The protocol is the endpoint protocol
+	//
+	"protocol": "query_rewrite://",
+	//
+	// Required:
+	//		Class type of the node - what it does
+	//
+	"classType": ["text"],
+	//
+	// Required:
+	//		Capabilities
+	//
+	"capabilities": [],
+	//
+	// Optional:
+	//		Register as a filter so it can sit mid-pipeline
+	//
+	"register": "filter",
+	//
+	// Optional:
+	//		Python node; local nodes import as local_nodes.<name>
+	//
+	"node": "python",
+	"path": "local_nodes.query_rewrite",
+	//
+	// Required:
+	//		The prefix map when added/removed when converting URLs <=> paths
+	//
+	"prefix": "text",
+	//
+	// Required:
+	//		This node needs an LLM bound on the control plane. The LLM node
+	//		declares the binding with control: [{classType: "llm", from: "<this id>"}]
+	//		-- the control array goes on the CONTROLLED node, not here.
+	//
+	"invoke": {
+		"llm": {
+			"description": "LLM used to rewrite the listener's request into acoustic terms",
+			"min": 1,
+			"max": 1
+		}
+	},
+	//
+	// Optional:
+	//		Description shown in the component catalog
+	//
+	"description": ["Rewrites a vague listener request into a concrete acoustic description before retrieval. ", "Audio-text embedding models respond to descriptions of what music sounds like -- instruments, ", "texture, tempo, character -- and not to affect alone or to score-level terminology, but real ", "users type the latter. The rewrite is steered toward the same controlled vocabulary used to ", "label the indexed audio, so the query lands close to how the corpus was actually scored. Sits ", "ahead of both retrieval layers, so one rewrite improves audio and description search together."],
+	//
+	// Optional:
+	//	  The icon is the icon to display in the UI for this node
+	//
+	"icon": "query_rewrite.svg",
+	//
+	// Optional:
+	//		As a pipe component, define what this pipe component takes
+	//		and what it produces
+	//
+	"lanes": {
+		"questions": ["questions"]
+	},
+	//
+	//	Required:
+	//		Every service must declare a preconfig section or the engine raises
+	//		"does not have a preconfig section" at pipeline load.
+	//
+	"preconfig": {
+		"default": "default",
+		"profiles": {
+			"default": {}
+		}
+	},
+	//
+	// Optional:
+	//		Local field definitions rendered as the node's config form
+	//
+	"fields": {
+		"rewrite.vocab_path": {
+			"type": "string",
+			"title": "Facet vocabulary",
+			"description": "Path to facets.json. Its labels are injected into the rewrite prompt so queries use the same wording the corpus was scored against. Defaults to the copy bundled with the node."
+		}
+	},
+	//
+	// Required:
+	//		Defines the fields (shape) of the service
+	//
+	"shape": [
+		{
+			"section": "Pipe",
+			"title": "Query Rewrite",
+			"properties": ["rewrite.vocab_path"]
+		}
+	]
+}

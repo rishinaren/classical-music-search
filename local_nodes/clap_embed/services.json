@@ -1,0 +1,199 @@
+{
+	//
+	// Required:
+	//		The displayable name of this node
+	//
+	"title": "CLAP Audio Embedding",
+	//
+	// Required:
+	//		The protocol is the endpoint protocol
+	//
+	"protocol": "clap_embed://",
+	//
+	// Required:
+	//		Class type of the node - what it does
+	//
+	"classType": ["embedding"],
+	//
+	// Required:
+	//		gpu lets the engine schedule this where an accelerator exists. The
+	//		CLAP checkpoint is ~2 GB and runs far faster on MPS/CUDA than CPU.
+	//
+	"capabilities": ["gpu"],
+	//
+	// Optional:
+	//		Register as a filter so it can sit mid-pipeline
+	//
+	"register": "filter",
+	//
+	// Optional:
+	//		Python node; path is the import path. Local nodes are imported as
+	//		local_nodes.<name> so they never collide with the built-in nodes
+	//		package. Change to nodes.clap_embed only if upstreaming this node.
+	//
+	"node": "python",
+	"path": "local_nodes.clap_embed",
+	//
+	// Required:
+	//		The prefix map when added/removed when converting URLs <=> paths
+	//
+	"prefix": "embedding",
+	//
+	// Optional:
+	//		Description shown in the component catalog
+	//
+	"description": ["Embeds audio and text into a single shared vector space using CLAP, so a written query can be ", "matched directly against sound with no transcription step in between. Audio is sliced into ", "fixed 10-second windows (the model's input size) with 50% overlap, each window is embedded and ", "scored against a configurable vocabulary of musical descriptors, and the resulting labels are ", "attached as filterable metadata. On the questions lane the same checkpoint embeds the search ", "query through its text tower, which is what makes text-to-audio retrieval possible."],
+	//
+	// Optional:
+	//		The icon is the icon to display in the UI for this node
+	//
+	"icon": "clap_embed.svg",
+	//
+	// Optional:
+	//		As a pipe component, define what this pipe component takes
+	//		and what it produces.
+	//
+	//		audio -> documents : ingest path (audio tower)
+	//		questions -> questions : search path (text tower)
+	//
+	"lanes": {
+		"audio": ["documents"],
+		"questions": ["questions"]
+	},
+	//
+	//	Optional:
+	//		Rendering hints for the canvas tile
+	//
+	"tile": ["Model: ${parameters.clap.profile}", "Chunk: ${parameters.clap.chunk_seconds}s"],
+	//
+	//	Optional:
+	//		Profile section are configuration options used by the driver itself
+	//
+	"preconfig": {
+		"default": "music_speech",
+		"profiles": {
+			"music_speech": {
+				"title": "Music + speech - best for classical, handles vocal works",
+				"model": "laion/larger_clap_music_and_speech"
+			},
+			"music": {
+				"title": "Music only - marginally sharper on instrumental, weaker on choral",
+				"model": "laion/larger_clap_music"
+			},
+			"general": {
+				"title": "General audio - AudioSet-trained, noticeably weaker on classical",
+				"model": "laion/clap-htsat-unfused"
+			},
+			"custom": {
+				"title": "Custom checkpoint"
+			}
+		}
+	},
+	//
+	// Optional:
+	//		Local field definitions rendered as the node's config form
+	//
+	"fields": {
+		"clap.model": {
+			"type": "string",
+			"title": "Model name",
+			"minLength": 2,
+			"description": "Hugging Face CLAP checkpoint. Ingest and search must use the SAME checkpoint or similarity scores are meaningless."
+		},
+		"clap.device": {
+			"type": "string",
+			"title": "Torch device",
+			"default": "auto",
+			"enum": ["auto", "mps", "cuda", "cpu"],
+			"description": "auto prefers MPS, then CUDA, then CPU. An unavailable choice falls back to CPU rather than failing."
+		},
+		"clap.cache_dir": {
+			"type": "string",
+			"title": "Model cache directory",
+			"description": "Where the ~2 GB checkpoint is cached. Keep it inside the workspace so the footprint is easy to reclaim."
+		},
+		"clap.chunk_seconds": {
+			"type": "number",
+			"title": "Chunk length (seconds)",
+			"default": 10,
+			"description": "Fixed by the model: CLAP's HTSAT audio encoder consumes a ~10s window. Changing this degrades every embedding."
+		},
+		"clap.hop_seconds": {
+			"type": "number",
+			"title": "Hop length (seconds)",
+			"default": 5,
+			"description": "Stride between windows. 5s gives 50% overlap so an event on a boundary still sits whole inside a neighbouring chunk."
+		},
+		"clap.vocab_path": {
+			"type": "string",
+			"title": "Facet vocabulary",
+			"description": "Path to facets.json. Defaults to the copy bundled with the node."
+		},
+		"clap.calibration_path": {
+			"type": "string",
+			"title": "Hubness calibration",
+			"description": "Path to calibration.json from scripts/build_calibration.py. Without it, terms that score highly against all audio dominate the labels."
+		},
+		"clap.custom": {
+			"object": "custom",
+			"title": "",
+			"properties": ["clap.model", "clap.device", "clap.cache_dir"]
+		},
+		"clap.profile": {
+			"title": "Model",
+			"description": "CLAP checkpoint",
+			"type": "string",
+			"default": "music_speech",
+			"enum": ["*>preconfig.profiles.*.title"],
+			"conditional": [
+				{
+					"value": "custom",
+					"properties": ["clap.custom"]
+				}
+			]
+		}
+	},
+	//
+	// Required:
+	//		Defines the fields (shape) of the service
+	//
+	"shape": [
+		{
+			"section": "Pipe",
+			"title": "CLAP Audio Embedding",
+			"properties": [
+				"clap.profile",
+				"clap.device",
+				"clap.chunk_seconds",
+				"clap.hop_seconds",
+				"clap.vocab_path",
+				"clap.calibration_path",
+				"clap.cache_dir"
+			]
+		}
+	],
+	//
+	//	Test configuration for automated node testing
+	//
+	"test": {
+		"profiles": ["music_speech"],
+		"outputs": ["questions"],
+		"cases": [
+			{
+				"name": "Embed a query through the CLAP text tower",
+				"questions": "a solo harpsichord playing a fast baroque dance",
+				"expect": {
+					"questions": {
+						"notEmpty": true,
+						"property": [
+							{
+								"path": "[0].questions[0].embedding",
+								"minLength": 512
+							}
+						]
+					}
+				}
+			}
+		]
+	}
+}

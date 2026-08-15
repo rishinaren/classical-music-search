@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Waveform on the left: the audio going in -->
+  <path d="M4 24 v-5" />
+  <path d="M9 24 v-11" />
+  <path d="M14 24 v-7" />
+  <path d="M4 24 v5" />
+  <path d="M9 24 v11" />
+  <path d="M14 24 v7" />
+  <!-- Arrow: the projection into the shared space -->
+  <path d="M20 24 h8" />
+  <path d="M25 21 l3 3 -3 3" />
+  <!-- Vector lattice on the right: the embedding coming out -->
+  <circle cx="35" cy="15" r="2.2" />
+  <circle cx="43" cy="19" r="2.2" />
+  <circle cx="35" cy="27" r="2.2" />
+  <circle cx="43" cy="31" r="2.2" />
+  <path d="M35 15 L43 19 M35 27 L43 31 M35 15 L35 27 M43 19 L43 31" stroke-width="1.5" />
+</svg>

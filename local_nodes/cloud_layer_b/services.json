@@ -1,0 +1,166 @@
+{
+	//
+	// Required:
+	//		The displayable name of this node
+	//
+	"title": "Cloud Layer B",
+	//
+	// Required:
+	//		The protocol is the endpoint protocol
+	//
+	"protocol": "cloud_layer_b://",
+	//
+	// Required:
+	//		Class type of the node - what it does
+	//
+	"classType": ["store"],
+	//
+	// Required:
+	//		Network-bound. The work happens on RocketRide Cloud, so nothing here
+	//		needs an accelerator.
+	//
+	"capabilities": [],
+	//
+	// Optional:
+	//		Register as a filter so it can sit mid-pipeline
+	//
+	"register": "filter",
+	//
+	// Optional:
+	//		Python node; local nodes import as local_nodes.<name>
+	//
+	"node": "python",
+	"path": "local_nodes.cloud_layer_b",
+	//
+	// Required:
+	//		The prefix map when added/removed when converting URLs <=> paths
+	//
+	"prefix": "cloud",
+	//
+	// Optional:
+	//		Description shown in the component catalog
+	//
+	"description": ["Runs the description-retrieval half of the hybrid search on RocketRide Cloud instead of ", "locally. Forwards the rewritten query to a Cloud-hosted pipeline built entirely from stock ", "components -- text embedding plus a Pinecone search over the section descriptions -- and emits ", "the hits it returns onto the documents lane for fusion. Pinecone is a hosted service, so the ", "Cloud engine reads the same vectors the local ingest wrote and no data is copied or re-embedded. ", "One Cloud task is opened per engine process and reused for every search, since booting one costs ", "about ten seconds. If Cloud is unreachable the node emits nothing and the search degrades to the ", "audio layer alone, unless it is marked required."],
+	//
+	// Optional:
+	//	  The icon is the icon to display in the UI for this node
+	//
+	"icon": "cloud_layer_b.svg",
+	//
+	// Optional:
+	//		As a pipe component, define what this pipe component takes
+	//		and what it produces
+	//
+	"lanes": {
+		"questions": ["documents", "questions"]
+	},
+	//
+	//	Required:
+	//		Every service must declare a preconfig section or the engine raises
+	//		"does not have a preconfig section" at pipeline load.
+	//
+	//		EVERY key the node reads has to appear here, including the ones with
+	//		no useful default. The profile is not merely a source of defaults --
+	//		it is the whitelist. A key set on the component in the .pipe but
+	//		absent from the profile is dropped before the node ever sees it, so
+	//		omitting apikey and pipeline_path here made the node report itself
+	//		unconfigured while the .pipe plainly configured it.
+	//
+	"preconfig": {
+		"default": "default",
+		"profiles": {
+			"default": {
+				"cloud_uri": "https://api.rocketride.ai",
+				"apikey": "",
+				"pipeline_path": "",
+				"openai_key": "",
+				"pinecone_key": "",
+				"index_text": "",
+				"trace": "none",
+				"top_k": 25,
+				"required": false
+			}
+		}
+	},
+	//
+	//	Optional:
+	//		Rendering hints for the canvas tile
+	//
+	"tile": ["Cloud: ${parameters.cloud.cloud_uri}", "Top K: ${parameters.cloud.top_k}"],
+	//
+	// Optional:
+	//		Local field definitions rendered as the node's config form
+	//
+	"fields": {
+		"cloud.cloud_uri": {
+			"type": "string",
+			"title": "Cloud URI",
+			"default": "https://api.rocketride.ai",
+			"description": "The RocketRide Cloud endpoint the Layer B pipeline runs on. Falls back to ROCKETRIDE_CLOUD_URI, then to the public Cloud."
+		},
+		"cloud.apikey": {
+			"type": "string",
+			"title": "Cloud API key",
+			"description": "Cloud requires an API key; the onprem engine does not. Falls back to ROCKETRIDE_APIKEY. Without one the node disables itself rather than failing the pipeline."
+		},
+		"cloud.pipeline_path": {
+			"type": "string",
+			"title": "Cloud pipeline",
+			"description": "Path to the .pipe run on Cloud. Its ${ROCKETRIDE_*} placeholders are expanded here before it is sent, because the Cloud engine cannot read this machine's .env."
+		},
+		"cloud.openai_key": {
+			"type": "string",
+			"title": "OpenAI key (forwarded)",
+			"description": "Credential the Cloud pipeline's embedder needs. It has to be passed through this node's own config: the engine expands ${ROCKETRIDE_*} in a component's configuration from the task environment, but a node cannot read that environment itself, so a placeholder left inside the forwarded Cloud pipeline would travel there as literal text."
+		},
+		"cloud.pinecone_key": {
+			"type": "string",
+			"title": "Pinecone key (forwarded)",
+			"description": "Credential the Cloud pipeline's store needs, forwarded for the same reason as the OpenAI key. A read-only key is sufficient -- the Cloud leg only searches."
+		},
+		"cloud.index_text": {
+			"type": "string",
+			"title": "Description index (forwarded)",
+			"description": "Name of the Pinecone index holding the section descriptions. Must be the index the local ingest wrote, and must have been written with the same embedding model the Cloud pipeline uses."
+		},
+		"cloud.top_k": {
+			"type": "number",
+			"title": "Results to fuse",
+			"default": 25,
+			"description": "How many Cloud hits to hand to fusion. RRF uses ranks, so a longer list mostly adds candidates that both layers can agree on."
+		},
+		"cloud.trace": {
+			"type": "string",
+			"title": "Cloud trace level",
+			"default": "none",
+			"description": "Trace level requested from the Cloud engine: none, metadata, summary or full. Traces are visible in the Cloud project log."
+		},
+		"cloud.required": {
+			"type": "boolean",
+			"title": "Required",
+			"default": false,
+			"description": "Off: an unreachable Cloud degrades the search to the audio layer alone. On: it fails the search instead, which is what you want when Cloud coverage is being verified rather than merely used."
+		}
+	},
+	//
+	// Required:
+	//		Defines the fields (shape) of the service
+	//
+	"shape": [
+		{
+			"section": "Pipe",
+			"title": "Cloud Layer B",
+			"properties": [
+				"cloud.cloud_uri",
+				"cloud.apikey",
+				"cloud.pipeline_path",
+				"cloud.openai_key",
+				"cloud.pinecone_key",
+				"cloud.index_text",
+				"cloud.top_k",
+				"cloud.trace",
+				"cloud.required"
+			]
+		}
+	]
+}

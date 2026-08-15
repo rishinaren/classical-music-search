@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Two ranked lists converging -->
+  <path d="M5 9 h10 M5 15 h10 M5 21 h10" stroke-width="2.8" />
+  <path d="M5 33 h10 M5 39 h10" stroke-width="2.8" />
+  <!-- Merge -->
+  <path d="M17 15 q8 0 10 8" stroke-width="1.8" />
+  <path d="M17 36 q8 0 10 -8" stroke-width="1.8" />
+  <!-- Single fused clip window -->
+  <rect x="30" y="19" width="13" height="10" rx="2" />
+  <path d="M33 24 h7" stroke-width="1.8" />
+</svg>

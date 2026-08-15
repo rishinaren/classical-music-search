@@ -1,0 +1,116 @@
+{
+	//
+	// Required:
+	//		The displayable name of this node
+	//
+	"title": "Section Description",
+	//
+	// Required:
+	//		The protocol is the endpoint protocol
+	//
+	"protocol": "describe_section://",
+	//
+	// Required:
+	//		Class type of the node - what it does
+	//
+	"classType": ["text"],
+	//
+	// Required:
+	//		Capabilities
+	//
+	"capabilities": [],
+	//
+	// Optional:
+	//		Register as a filter so it can sit mid-pipeline
+	//
+	"register": "filter",
+	//
+	// Optional:
+	//		Python node; local nodes import as local_nodes.<name>
+	//
+	"node": "python",
+	"path": "local_nodes.describe_section",
+	//
+	// Required:
+	//		The prefix map when added/removed when converting URLs <=> paths
+	//
+	"prefix": "text",
+	//
+	// Required:
+	//		Needs an LLM on the control plane. The LLM node declares the binding
+	//		with control: [{classType: "llm", from: "<this id>"}].
+	//
+	"invoke": {
+		"llm": {
+			"description": "LLM used to write each section's description",
+			"min": 1,
+			"max": 1
+		}
+	},
+	//
+	// Optional:
+	//		Description shown in the component catalog
+	//
+	"description": ["Turns a section's structured facet labels into a short prose description that people can ", "actually search against, forming the written layer of the hybrid index. The model never hears ", "the audio -- its only input is the upstream summary of archive metadata plus model-inferred ", "labels -- so the prompt marks which facts are reliable and which are uncertain, and forbids ", "inventing musical detail the labels do not support. The original label summary is preserved in ", "metadata as an audit trail, and a failed call leaves the structured summary in place rather ", "than dropping the section."],
+	//
+	// Optional:
+	//	  The icon is the icon to display in the UI for this node
+	//
+	"icon": "describe_section.svg",
+	//
+	// Optional:
+	//		As a pipe component, define what this pipe component takes
+	//		and what it produces
+	//
+	"lanes": {
+		"documents": ["documents"]
+	},
+	//
+	//	Required:
+	//		Every service must declare a preconfig section or the engine raises
+	//		"does not have a preconfig section" at pipeline load.
+	//
+	"preconfig": {
+		"default": "default",
+		"profiles": {
+			"default": {
+				"max_words": 45,
+				"batch_size": 1
+			}
+		}
+	},
+	//
+	//	Optional:
+	//		Rendering hints for the canvas tile
+	//
+	"tile": ["Max words: ${parameters.describe.max_words}"],
+	//
+	// Optional:
+	//		Local field definitions rendered as the node's config form
+	//
+	"fields": {
+		"describe.max_words": {
+			"type": "number",
+			"title": "Maximum words",
+			"default": 45,
+			"description": "Length cap for each description. Short descriptions embed more sharply; long ones dilute the vector with filler."
+		},
+		"describe.batch_size": {
+			"type": "number",
+			"title": "Batch size",
+			"default": 1,
+			"description": "Sections per LLM call. One gives the cleanest output; raising it trades description quality for fewer calls on a large corpus."
+		}
+	},
+	//
+	// Required:
+	//		Defines the fields (shape) of the service
+	//
+	"shape": [
+		{
+			"section": "Pipe",
+			"title": "Section Description",
+			"properties": ["describe.max_words", "describe.batch_size"]
+		}
+	]
+}

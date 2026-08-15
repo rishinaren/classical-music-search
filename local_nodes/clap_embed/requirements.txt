@@ -1,0 +1,11 @@
+# Installed into the engine's Python by depends() at node load.
+#
+# transformers 5 renamed the CLAP processor kwarg audios -> audio and changed
+# get_*_features to return BaseModelOutputWithPooling instead of a tensor.
+# clap.py handles both generations, so the floor stays at 4.40.
+#
+# ffmpeg is NOT a pip dependency — it is a system binary invoked as a
+# subprocess for decoding. Install with: brew install ffmpeg
+torch>=2.2
+transformers>=4.40
+numpy>=1.24

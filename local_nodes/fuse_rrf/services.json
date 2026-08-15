@@ -1,0 +1,135 @@
+{
+	//
+	// Required:
+	//		The displayable name of this node
+	//
+	"title": "Hybrid Fusion (RRF)",
+	//
+	// Required:
+	//		The protocol is the endpoint protocol
+	//
+	"protocol": "fuse_rrf://",
+	//
+	// Required:
+	//		Class type of the node - what it does
+	//
+	"classType": ["rerank"],
+	//
+	// Required:
+	//		Capabilities
+	//
+	"capabilities": [],
+	//
+	// Optional:
+	//		Register as a filter so it can sit mid-pipeline
+	//
+	"register": "filter",
+	//
+	// Optional:
+	//		Python node; local nodes import as local_nodes.<name>
+	//
+	"node": "python",
+	"path": "local_nodes.fuse_rrf",
+	//
+	// Required:
+	//		The prefix map when added/removed when converting URLs <=> paths
+	//
+	"prefix": "rerank",
+	//
+	// Optional:
+	//		Description shown in the component catalog
+	//
+	"description": ["Combines the audio-similarity and description-similarity result sets with Reciprocal Rank ", "Fusion, then cuts the exact clip to return. The two layers score on incomparable scales -- one ", "compares audio to text in a shared CLAP space, the other compares two text embeddings -- so ", "their raw values cannot be averaged or thresholded together. RRF discards magnitudes and ", "combines ranks instead, rewarding anything that places highly in either list and strongly ", "rewarding what places highly in both. Overlapping hits from the same recording are merged so a ", "single striking passage is returned once rather than three times."],
+	//
+	// Optional:
+	//	  The icon is the icon to display in the UI for this node
+	//
+	"icon": "fuse_rrf.svg",
+	//
+	// Optional:
+	//		As a pipe component, define what this pipe component takes
+	//		and what it produces.
+	//
+	//		documents  : collected silently from both stores
+	//		questions  : triggers the fusion and emits the ranked clips
+	//
+	"lanes": {
+		"documents": [],
+		"questions": ["documents", "questions"]
+	},
+	//
+	//	Required:
+	//		Every service must declare a preconfig section or the engine raises
+	//		"does not have a preconfig section" at pipeline load.
+	//
+	"preconfig": {
+		"default": "default",
+		"profiles": {
+			"default": {
+				"rrf_k": 60,
+				"limit": 10,
+				"clip_seconds": 20,
+				"merge_gap_seconds": 2,
+				"audio_model_hint": "clap"
+			}
+		}
+	},
+	//
+	//	Optional:
+	//		Rendering hints for the canvas tile
+	//
+	"tile": ["RRF k: ${parameters.fuse.rrf_k}", "Clip: ${parameters.fuse.clip_seconds}s"],
+	//
+	// Optional:
+	//		Local field definitions rendered as the node's config form
+	//
+	"fields": {
+		"fuse.rrf_k": {
+			"type": "number",
+			"title": "RRF constant (k)",
+			"default": 60,
+			"description": "Damping in 1/(k+rank). Higher flattens the advantage of a single first place, so agreement between the two layers matters more than a top hit in one. 60 is the standard value."
+		},
+		"fuse.limit": {
+			"type": "number",
+			"title": "Results returned",
+			"default": 10,
+			"description": "Maximum number of fused clips emitted."
+		},
+		"fuse.clip_seconds": {
+			"type": "number",
+			"title": "Clip length (seconds)",
+			"default": 20,
+			"description": "Length of the returned excerpt. Sections longer than this are cut from the middle; chunks shorter than this are extended around their centre."
+		},
+		"fuse.merge_gap_seconds": {
+			"type": "number",
+			"title": "Merge tolerance (seconds)",
+			"default": 2,
+			"description": "Hits from the same recording closer than this are treated as one moment. Chunks overlap by 50%, so a strong passage normally matches as several neighbours."
+		},
+		"fuse.audio_model_hint": {
+			"type": "string",
+			"title": "Audio layer model hint",
+			"default": "clap",
+			"description": "Substring matched against each document's embedding_model to decide which layer produced it. The lane carries no sender identity, so the model name is the discriminator."
+		}
+	},
+	//
+	// Required:
+	//		Defines the fields (shape) of the service
+	//
+	"shape": [
+		{
+			"section": "Pipe",
+			"title": "Hybrid Fusion (RRF)",
+			"properties": [
+				"fuse.rrf_k",
+				"fuse.limit",
+				"fuse.clip_seconds",
+				"fuse.merge_gap_seconds",
+				"fuse.audio_model_hint"
+			]
+		}
+	]
+}

@@ -1,0 +1,7 @@
+# No third-party dependencies.
+#
+# The Cloud call uses the RocketRide client that ships inside the engine
+# (engine/rocketride/, the same package ai.common.schema re-exports Doc from),
+# and its websockets dependency is already in the engine's site-packages.
+# Installing a second copy from PyPI would risk a version skew against the
+# engine's own protocol contract.

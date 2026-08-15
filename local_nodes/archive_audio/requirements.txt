@@ -1,0 +1,2 @@
+# Standard library only (urllib) — no pip dependencies.
+# Audio is streamed straight to the lane; decoding happens downstream.
