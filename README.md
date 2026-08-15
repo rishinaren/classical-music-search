@@ -45,7 +45,37 @@ The rewrite has to be literate in the sound direction, not the score direction. 
 
 ## The 20 second clip
 
-The 20 second deliverable does not exist in storage. Layer A hits are 10 second chunks and Layer B hits are 20 to 90 second sections, so neither one is 20 seconds. The clip is cut at fusion time from the best passage: the centre of a section, expanded around a chunk.
+The 20 second deliverable does not exist in storage. Layer A hits are 10 second chunks and Layer B hits are 20 to 90 second sections, so neither one is 20 seconds. The window is chosen at fusion time from the best passage: the centre of a section, expanded around a chunk.
+
+No audio is cut or served. What comes back is the recording, the window, and a timestamped URL that a player seeks straight to — archive.org honours range requests, so playback starts at the offset. Only embeddings and pointers are ever stored.
+
+```
+query: "a solo harpsichord playing something fast and baroque"
+
+10 excerpt(s):
+
+1. Concerto For Harpsichord, Flute, Oboe, Clarinet, Violin And Cello: I. Allegro
+   Sylvia Marlowe, Elliott Carter, Manuel De Falla, Ned Rorem, Henri Sauguet  (1965)
+   clip: 1:32 – 1:52  (20s)
+   matched: audio, text   score: 0.03279
+   sounds like: solo harpsichord
+   Solo harpsichord passage: very fast running scales and cadenza-like flourishes,
+   with sudden accents and loud, thunderous moments, conveying an ecstatic,
+   triumphant, heroic character.
+   https://archive.org/download/lp_sonata-concerto-lovers-suite-royale_…#t=92.5,112.5
+
+2. Concerto For Harpsichord, Flute, Oboe, Clarinet, Violin And 'Cello: 1st Mov. : Allegro
+   Manuel de Falla, Julita Bermejo, Raimundo Torres, Carlos Munguía,
+   Robert Veyron-Lacroix, Orquesta Nacional De España, Ataúlfo Argenta  (1957)
+   clip: 0:30 – 0:50  (20s)
+   matched: audio, text   score: 0.03200
+   sounds like: solo harpsichord, classical guitar, solo piano
+   https://archive.org/download/lp_espaavolume_manuel-de-falla-…#t=30.0,50.0
+```
+
+`matched: audio, text` is the signal worth watching — both layers independently
+picked that passage. Results further down carry `matched: text` alone, which
+means only one witness.
 
 ## RocketRide's role
 
@@ -53,7 +83,7 @@ RocketRide handles computations as a node or process per task, moves outputs fro
 
 ![The retrieval leg running on RocketRide Cloud, with the source node reporting the endpoint as ready and offering its chat interface.](docs/images/cloud-pipeline-builder.png)
 
-![The Cloud chat endpoint answering "i want music related to a solo harpsicord" from the indexed section descriptions.](docs/images/cloud-chat-endpoint.png)
+![The Cloud chat endpoint answering "i want music related to a solo harpsicord". This is the browsing pipeline, which searches the description layer alone and replies in prose, so it names pieces rather than returning timestamps — the excerpt output above comes from the full hybrid pipeline.](docs/images/cloud-chat-endpoint.png)
 
 We wrote the custom audio embedding node that RocketRide does not have. Node per task and lane hand off are also what make stream and discard possible, since audio moves between `archive_audio` and `clap_embed` as an AVI stream and never as a file.
 
